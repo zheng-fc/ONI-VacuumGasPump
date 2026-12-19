@@ -82,6 +82,27 @@ namespace VacuumGasPump
 
             RangeVisualizer rv = go.AddOrGet<RangeVisualizer>();
             ApplyRangeVisualizerValues(rv, radius);
+
+            KPrefabID kpid = go.GetComponent<KPrefabID>();
+            if (kpid != null)
+            {
+                kpid.instantiateFn -= OnRangeVisualizerInstantiated;
+                kpid.instantiateFn += OnRangeVisualizerInstantiated;
+            }
+        }
+
+        private static void OnRangeVisualizerInstantiated(GameObject go)
+        {
+            if (go == null)
+            {
+                return;
+            }
+
+            RangeVisualizer rv = go.GetComponent<RangeVisualizer>();
+            if (rv != null)
+            {
+                ApplyRangeVisualizerValues(rv, VacuumGasPump.GetConfiguredRadius());
+            }
         }
 
         internal static void ApplyRangeVisualizerValues(RangeVisualizer rv, int radius)
