@@ -9,11 +9,15 @@ namespace VacuumGasPump
 
         public override BuildingDef CreateBuildingDef()
         {
+            string animName = Assets.TryGetAnim(VacuumPumpAnimFactory.CustomAnimName, out _)
+                ? VacuumPumpAnimFactory.CustomAnimName
+                : VacuumPumpAnimFactory.SourceAnimName;
+
             BuildingDef def = BuildingTemplates.CreateBuildingDef(
                 id: ID,
                 width: 2,
                 height: 2,
-                anim: "pumpgas_kanim",
+                anim: animName,
                 hitpoints: 30,
                 construction_time: 30f,
                 construction_mass: BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, // 100 kg
@@ -42,14 +46,12 @@ namespace VacuumGasPump
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             base.DoPostConfigurePreview(def, go);
-            go.AddOrGet<VacuumPumpVisualTint>();
             ConfigureRangeVisualizer(go, VacuumGasPump.GetConfiguredRadius());
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
-            go.AddOrGet<VacuumPumpVisualTint>();
             ConfigureRangeVisualizer(go, VacuumGasPump.GetConfiguredRadius());
         }
 
@@ -60,7 +62,6 @@ namespace VacuumGasPump
             go.AddOrGet<LoopingSounds>();
             go.AddOrGet<EnergyConsumer>();
             go.AddOrGet<VacuumGasPump>();
-            go.AddOrGet<VacuumPumpVisualTint>();
 
             Storage storage = go.AddOrGet<Storage>();
             storage.capacityKg = 1f;

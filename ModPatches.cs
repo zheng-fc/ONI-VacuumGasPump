@@ -6,7 +6,6 @@ using KMod;
 using PeterHan.PLib.Core;
 using PeterHan.PLib.Options;
 using TUNING;
-using UnityEngine;
 
 namespace VacuumGasPump
 {
@@ -76,16 +75,16 @@ namespace VacuumGasPump
     }
 
     /// <summary>
-    /// 为真空泵在建造菜单、科技树、百科与信息卡中提供暗夜黑金（Obsidian &amp; Gold）UI 图标。
+    /// 在 Assets.LoadAnims 加载模组动画阶段克隆 pumpgas_kanim 并注册暗夜黑金重绘版 vacuum_pumpgas_kanim。
     /// </summary>
-    [HarmonyPatch(typeof(BuildingDef), nameof(BuildingDef.GetUISprite))]
-    internal static class Patch_BuildingDef_GetUISprite
+    [HarmonyPatch(typeof(KMod.Manager), nameof(KMod.Manager.Load))]
+    internal static class Patch_KModManager_Load
     {
-        private static void Postfix(BuildingDef __instance, ref Sprite __result)
+        private static void Postfix(Content content)
         {
-            if (__instance != null && __instance.PrefabID == VacuumGasPumpConfig.ID && __result != null)
+            if (content == Content.Animation)
             {
-                __result = VacuumPumpVisualTint.GetOrCreateTintedUISprite(__result);
+                VacuumPumpAnimFactory.RegisterCustomKAnim();
             }
         }
     }
