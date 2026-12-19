@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 namespace VacuumGasPump
@@ -46,10 +47,13 @@ namespace VacuumGasPump
                     Assets.ModLoadedKAnims.RemoveAll(k => k != null && k.name == CustomAnimName);
                 }
 
+                byte[] clonedBuild = (byte[])buildBytes.Clone();
+                PatchBuildNameInPlace(clonedBuild, "pumpGas", "vacPump");
+
                 KAnimFile.Mod animMod = new KAnimFile.Mod
                 {
                     anim = (byte[])animBytes.Clone(),
-                    build = (byte[])buildBytes.Clone(),
+                    build = clonedBuild,
                     textures = new List<Texture2D>(sourceTextures.Count)
                 };
 
@@ -195,6 +199,50 @@ namespace VacuumGasPump
         {
             float t = Mathf.Clamp01((x - edge0) / (edge1 - edge0));
             return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>
+        /// 在克隆后的 BILD 二进制头中原位等长替换 buildName（"pumpGas" → "vacPump"，同为 7 字节零偏移），
+        /// 确保 KAnim.Build.name 与原版 pumpgas_kanim 完全隔离（日志、调试器及第三方 Mod 均无命名冲突）。
+        /// BILD 头布局：magic("BILD", 4B) + version(4B) + symbolCount(4B) + frameCount(4B) + nameLen(4B) + name(nameLen B)。
+        /// </summary>
+        private static void PatchBuildNameInPlace(byte[] buildBytes, string expectedName, string replacementName)
+        {
+            if (buildBytes == null || expectedName == null || replacementName == null ||
+                expectedName.Length != replacementName.Length)
+            {
+                return;
+            }
+
+            const int nameLenOffset = 16;
+            const int nameDataOffset = 20;
+            int expectedLen = expectedName.Length;
+
+            if (buildBytes.Length < nameDataOffset + expectedLen)
+            {
+                return;
+            }
+
+            if (buildBytes[0] != (byte)'B' || buildBytes[1] != (byte)'I' ||
+                buildBytes[2] != (byte)'L' || buildBytes[3] != (byte)'D')
+            {
+                return;
+            }
+
+            int actualLen = BitConverter.ToInt32(buildBytes, nameLenOffset);
+            if (actualLen != expectedLen)
+            {
+                return;
+            }
+
+            string actualName = Encoding.ASCII.GetString(buildBytes, nameDataOffset, actualLen);
+            if (!string.Equals(actualName, expectedName, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            byte[] replacementBytes = Encoding.ASCII.GetBytes(replacementName);
+            Buffer.BlockCopy(replacementBytes, 0, buildBytes, nameDataOffset, expectedLen);
         }
     }
 }
