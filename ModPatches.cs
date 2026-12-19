@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
 using HarmonyLib;
 using KMod;
 using PeterHan.PLib.Core;
@@ -9,33 +11,28 @@ namespace VacuumGasPump
 {
     public sealed class Mod : UserMod2
     {
+        internal static string ModDir { get; private set; }
+
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
 
+            ModDir = !string.IsNullOrEmpty(path)
+                ? path
+                : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+
             PUtil.InitLibrary(false);
+            STRINGS.RegisterAndLoadTranslations(ModDir);
             new POptions().RegisterOptions(this, typeof(VacuumPumpOptions));
-
-            RegisterStrings();
         }
+    }
 
-        internal static void RegisterStrings()
+    [HarmonyPatch(typeof(Localization), nameof(Localization.Initialize))]
+    internal static class Patch_Localization_Initialize
+    {
+        private static void Postfix()
         {
-            string upper = VacuumGasPumpConfig.ID.ToUpperInvariant();
-            string gasLink = global::STRINGS.UI.FormatAsLink("气体", "ELEMENTS_GAS");
-            string pipeLink = global::STRINGS.UI.FormatAsLink("气体管道", "GASCONDUIT");
-
-            Strings.Add(
-                $"STRINGS.BUILDINGS.PREFABS.{upper}.NAME",
-                global::STRINGS.UI.FormatAsLink("真空泵", VacuumGasPumpConfig.ID));
-
-            Strings.Add(
-                $"STRINGS.BUILDINGS.PREFABS.{upper}.DESC",
-                "高功耗大吸程抽真空设备。通过强负压涡流直接从大范围连通空间的角落吸走残余微量气体，告别等待稀薄气体缓慢扩散的漫长过程。");
-
-            Strings.Add(
-                $"STRINGS.BUILDINGS.PREFABS.{upper}.EFFECT",
-                $"以与原版气泵一致的速率（500 克/秒）将大范围连通空间内的{gasLink}抽入{pipeLink}，耗电量为原版气泵的 2 倍（480 瓦）。\n\n吸气范围受实心墙、关闭的气闸门与水门阻挡；区域完全抽成真空后自动待机（0 瓦）。");
+            STRINGS.RegisterAndLoadTranslations(Mod.ModDir);
         }
     }
 
@@ -47,7 +44,7 @@ namespace VacuumGasPump
     {
         private static void Prefix()
         {
-            Mod.RegisterStrings();
+            STRINGS.RegisterAndLoadTranslations(Mod.ModDir);
 
             string subcat = FindSubcategory("HVAC", GasPumpConfig.ID, "pumps");
             ModUtil.AddBuildingToPlanScreen(

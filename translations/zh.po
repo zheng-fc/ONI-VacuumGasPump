@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: VacuumGasPump 1.1.0\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Application: Oxygen Not Included\n"
+
+#. STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.NAME"
+msgid "<link=\"VACUUMGASPUMP\">Vacuum Gas Pump</link>"
+msgstr "<link=\"VACUUMGASPUMP\">真空泵</link>"
+
+#. STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.DESC"
+msgid "A high-power, long-range vacuum extraction pump. Generates a strong negative-pressure vortex that pulls trace gases directly from the corners of a large connected space, eliminating the slow wait for thin gases to diffuse."
+msgstr "高功耗大吸程抽真空设备。通过强负压涡流直接从大范围连通空间的角落吸走残余微量气体，告别等待稀薄气体缓慢扩散的漫长过程。"
+
+#. STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT"
+msgid "Draws <link=\"ELEMENTS_GAS\">Gas</link> from a wide connected area into a <link=\"GASCONDUIT\">Gas Pipe</link> at the same rate as a standard Gas Pump (500 g/s), while consuming twice the power (480 W).\n\nSuction range is blocked by solid tiles, closed airlocks, and liquid locks; automatically enters standby (0 W) once the area reaches full vacuum."
+msgstr "以与原版气泵一致的速率（500 克/秒）将大范围连通空间内的<link=\"ELEMENTS_GAS\">气体</link>抽入<link=\"GASCONDUIT\">气体管道</link>，耗电量为原版气泵的 2 倍（480 瓦）。\n\n吸气范围受实心墙、关闭的气闸门与水门阻挡；区域完全抽成真空后自动待机（0 瓦）。"
+
+#. STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.NAME
+msgctxt "STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.NAME"
+msgid "Wide-Area Suction: {0}-tile radius (max {1:F0} g/s)"
+msgstr "大范围抽气: 半径 {0} 格（最大 {1:F0} 克/秒）"
+
+#. STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.TOOLTIP
+msgctxt "STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.TOOLTIP"
+msgid "Directly extracts gases across a connected area within a {0}-tile radius (blocked by solid tiles, closed airlocks, and liquid locks), greatly accelerating vacuum creation."
+msgstr "可在半径 {0} 格的连通空间内直接跨格抽离气体（受实心墙、关闭气闸与水门阻挡），大幅提升抽真空效率。"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE"
+msgid "Performance"
+msgstr "性能参数"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TITLE
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TITLE"
+msgid "Suction Radius (tiles)"
+msgstr "真空泵抽气半径 (格)"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP"
+msgid "Maximum radius (in tiles) through connected space from which the Vacuum Gas Pump can draw gas (default 8 tiles, covering a 17×17 connected area; blocked by solid tiles, closed airlocks, and liquid locks).\nThe standard Gas Pump only reaches 2 tiles."
+msgstr "真空泵从自身出发通过连通空间吸取气体的最大半径（格数，默认 8 格，覆盖 17×17 连通区域，受实心墙、关闭气闸与水门阻挡）。\n原版气泵仅 2 格。"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE"
+msgid "Max Pump Rate (g/s)"
+msgstr "最大输出速率 (g/s)"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TOOLTIP
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TOOLTIP"
+msgid "Maximum gas extraction and output rate of the Vacuum Gas Pump (default 500 g/s, matching the standard Gas Pump)."
+msgstr "真空泵的气体最大抽取与输出速率（默认 500 g/s，与原版气泵完全一致）。"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TITLE
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TITLE"
+msgid "Power Consumption (W)"
+msgstr "工作耗电量 (W)"
+
+#. STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TOOLTIP
+msgctxt "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TOOLTIP"
+msgid "Power consumed while the Vacuum Gas Pump is actively running (default 480 W, twice the standard Gas Pump's 240 W). Automatically drops to 0 W on standby once full vacuum is reached."
+msgstr "真空泵运行时的耗电量（默认 480 W，即原版气泵 240 W 的 2 倍）。抽成完全真空后自动待机 0 W。"

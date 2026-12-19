@@ -449,8 +449,8 @@ namespace VacuumGasPump
             return new List<Descriptor>
             {
                 new Descriptor(
-                    string.Format("大范围抽气: 半径 {0} 格（最大 {1:F0} 克/秒）", radius, rateGrams),
-                    string.Format("可在半径 {0} 格的连通空间内直接跨格抽离气体（受实心墙、关闭气闸与水门阻挡），大幅提升抽真空效率。", radius),
+                    string.Format(STRINGS.Get(STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.NAME), radius, rateGrams),
+                    string.Format(STRINGS.Get(STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.TOOLTIP), radius),
                     Descriptor.DescriptorType.Effect)
             };
         }

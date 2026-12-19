@@ -15,25 +15,25 @@ namespace VacuumGasPump
         public static VacuumPumpOptions Current => current ?? Instance;
 
         [Option(
-            "真空泵抽气半径 (格)",
-            "真空泵从自身出发通过连通空间吸取气体的最大半径（格数，默认 8 格，覆盖 17×17 连通区域，受实心墙、关闭气闸与水门阻挡）。\n原版气泵仅 2 格。",
-            "性能参数")]
+            "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TITLE",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(3, 16)]
         [JsonProperty]
         public int SuctionRadius { get; set; } = 8;
 
         [Option(
-            "最大输出速率 (g/s)",
-            "真空泵的气体最大抽取与输出速率（默认 500 g/s，与原版气泵完全一致）。",
-            "性能参数")]
+            "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TOOLTIP",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(100, 1000)]
         [JsonProperty]
         public int PumpRateGramsPerSec { get; set; } = 500;
 
         [Option(
-            "工作耗电量 (W)",
-            "真空泵运行时的耗电量（默认 480 W，即原版气泵 240 W 的 2 倍）。抽成完全真空后自动待机 0 W。",
-            "性能参数")]
+            "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TITLE",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TOOLTIP",
+            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(120, 2000)]
         [JsonProperty]
         public int PowerConsumptionWatts { get; set; } = 480;
