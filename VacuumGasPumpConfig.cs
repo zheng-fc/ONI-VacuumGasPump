@@ -42,12 +42,14 @@ namespace VacuumGasPump
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             base.DoPostConfigurePreview(def, go);
+            go.AddOrGet<VacuumPumpVisualTint>();
             ConfigureRangeVisualizer(go, VacuumGasPump.GetConfiguredRadius());
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
+            go.AddOrGet<VacuumPumpVisualTint>();
             ConfigureRangeVisualizer(go, VacuumGasPump.GetConfiguredRadius());
         }
 
@@ -58,6 +60,7 @@ namespace VacuumGasPump
             go.AddOrGet<LoopingSounds>();
             go.AddOrGet<EnergyConsumer>();
             go.AddOrGet<VacuumGasPump>();
+            go.AddOrGet<VacuumPumpVisualTint>();
 
             Storage storage = go.AddOrGet<Storage>();
             storage.capacityKg = 1f;

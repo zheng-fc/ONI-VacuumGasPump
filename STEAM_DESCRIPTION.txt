@@ -20,7 +20,7 @@
 [h2]建造位置与模组选项[/h2]
 
 [list]
-[*][b]建造菜单[/b]：通风分类（紧随原版气泵之后），由[b]改良气体管道[/b]科技解锁，造价 100 kg 任意金属，蓝紫金属外观便于区分。
+[*][b]建造菜单[/b]：通风分类（紧随原版气泵之后），由[b]改良气体管道[/b]科技解锁，造价 100 kg 任意金属，[b]暗夜黑金（Obsidian & Gold）[/b]金属外观与专属图标便于一眼区分。
 [*][b]模组选项菜单[/b]（主界面 模组 → 选项）：支持自由调节[b]抽气半径（3 ~ 16 格）[/b]、[b]最大输出速率（100 ~ 1000 g/s）[/b]与[b]耗电量（120 ~ 2000 W）[/b]。
 [/list]
 
@@ -45,6 +45,7 @@ Adds a specialized [b]Vacuum Gas Pump[/b] that keeps vanilla [b]500 g/s[/b] thro
 [list]
 [*][b]Wide Reach, Wall-Safe[/b]: Default [b]8-tile BFS suction radius (17×17)[/b] with live range visualizer — passes cleanly through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while remaining strictly blocked by solid tiles, closed airlocks, and liquid locks.
 [*][b]Rapid Vacuum Finish[/b]: Collects trace micro-packets from up to 32 cells per tick and auto-idles at 0 W once vacuumed.
+[*][b]Obsidian & Gold Finish[/b]: Sleek dark gunmetal-obsidian chassis with warm brushed gold accents across buildings, build previews, and UI icons so you can tell it apart from vanilla Gas Pumps at a glance.
 [*][b]Customizable[/b]: Adjust radius (3–16), rate (100–1000 g/s), and wattage (120–2000 W) in Mod Options. Zero dependencies.
 [*][b]Open Source[/b]: [url=https://github.com/zheng-fc/ONI-VacuumGasPump]GitHub Repository[/url]
 [/list]

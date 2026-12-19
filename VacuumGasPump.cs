@@ -53,9 +53,6 @@ namespace VacuumGasPump
         private EnergyConsumer energyConsumer = null;
 
         [MyCmpGet]
-        private KBatchedAnimController animController = null;
-
-        [MyCmpGet]
         private RangeVisualizer rangeVisualizer = null;
 
         private readonly List<int> reachableCells = new List<int>(256);
@@ -150,12 +147,6 @@ namespace VacuumGasPump
             base.OnSpawn();
             isCleanedUp = false;
             ActiveInstances.Add(this);
-
-            if (animController != null)
-            {
-                // 柔和深蓝紫金属色调，方便与原版气泵一眼区分
-                animController.TintColour = new Color32(155, 195, 255, 255);
-            }
 
             ApplyOptions();
             RebuildReachableCells();
