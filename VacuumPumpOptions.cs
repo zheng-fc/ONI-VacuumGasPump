@@ -15,25 +15,25 @@ namespace VacuumGasPump
         public static VacuumPumpOptions Current => current ?? Instance;
 
         [Option(
-            "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TITLE",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TITLE",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(3, 16)]
         [JsonProperty]
         public int SuctionRadius { get; set; } = 8;
 
         [Option(
-            "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TOOLTIP",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TOOLTIP",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(100, 1000)]
         [JsonProperty]
         public int PumpRateGramsPerSec { get; set; } = 500;
 
         [Option(
-            "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TITLE",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TOOLTIP",
-            "STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TITLE",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.POWER_CONSUMPTION.TOOLTIP",
+            "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE")]
         [Limit(120, 2000)]
         [JsonProperty]
         public int PowerConsumptionWatts { get; set; } = 480;

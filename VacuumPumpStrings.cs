@@ -74,7 +74,8 @@ namespace VacuumGasPump
             if (!keysRegistered)
             {
                 keysRegistered = true;
-                LocString.CreateLocStringKeys(typeof(STRINGS), "");
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                SyncGlobalBuildingStrings();
             }
 
             if (string.IsNullOrEmpty(modDir))
@@ -117,37 +118,37 @@ namespace VacuumGasPump
                 if (loadedStrings != null && loadedStrings.Count > 0)
                 {
                     Localization.OverloadStrings(loadedStrings);
-                    foreach (KeyValuePair<string, string> pair in loadedStrings)
-                    {
-                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
-                        {
-                            Strings.Add(pair.Key, pair.Value);
-                        }
-                    }
-                    ApplyLoadedStrings(typeof(STRINGS), loadedStrings);
+                    RewriteStrings(typeof(STRINGS));
+                    SyncGlobalBuildingStrings();
                     Debug.Log($"[VacuumGasPump] Loaded {loadedStrings.Count} translations from {poPath}");
                 }
             }
         }
 
-        private static void ApplyLoadedStrings(Type type, Dictionary<string, string> loadedStrings)
+        private static void RewriteStrings(Type type)
         {
             foreach (FieldInfo field in type.GetFields(BindingFlags.Public | BindingFlags.Static))
             {
                 if (field.FieldType == typeof(LocString) && field.GetValue(null) is LocString loc)
                 {
-                    string key = loc.key.String;
-                    if (!string.IsNullOrEmpty(key) && loadedStrings.TryGetValue(key, out string translated))
+                    if (!string.IsNullOrEmpty(loc.key.String) && loc.text != null)
                     {
-                        field.SetValue(null, new LocString(translated, key));
+                        Strings.Add(loc.key.String, loc.text);
                     }
                 }
             }
 
             foreach (Type nested in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
             {
-                ApplyLoadedStrings(nested, loadedStrings);
+                RewriteStrings(nested);
             }
+        }
+
+        private static void SyncGlobalBuildingStrings()
+        {
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.NAME", BUILDINGS.PREFABS.VACUUMGASPUMP.NAME.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.DESC", BUILDINGS.PREFABS.VACUUMGASPUMP.DESC.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT", BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT.text);
         }
     }
 }
