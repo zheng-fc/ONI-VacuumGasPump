@@ -16,7 +16,7 @@
 | 最大气体输出速率 | `500 g/s` | **`500 g/s`**（完全一致） |
 | 工作耗电量 | `240 W` | **`480 W`**（2 倍；抽成真空后自动待机 `0 W`） |
 | 抽气覆盖范围 | 周围 2 格（5 格菱形） | **半径 8 格（17×17 连通区域）**，建造与选中时实时高亮预览 |
-| 物理阻隔规则 | — | 基于 BFS 连通扫描，**严格受实心墙、关闭气闸与水门阻挡**，绝不穿墙抽气 |
+| 物理阻隔规则 | — | 基于 BFS 连通扫描，**可畅通穿过透气砖、网格砖与气动门**，同时**严格受实心墙、关闭气闸与水门阻挡**，绝不穿墙抽气 |
 | 残余低压气体清理 | 仅依赖缓慢气体扩散 | 单次 200ms 步长可并行扫清连通区域内多达 32 格微量残气，极速抽成完全真空 |
 
 ## 建造与获取
@@ -51,6 +51,6 @@
 **Vacuum Gas Pump** adds a specialized industrial gas pump (`VacuumGasPump`) designed to evacuate enclosed chambers into a true vacuum dramatically faster while remaining balanced.
 
 - **Same Output, 2× Power**: Outputs at vanilla **`500 g/s`** for **`480 W`** (auto-idles at `0 W` once vacuum is reached).
-- **Wide BFS Suction Range**: Reaches gases up to **8 tiles away (17×17 area)** through connected open space — **strictly blocked by solid tiles, closed airlocks, and liquid locks** (never pulls through walls), with live build/select range preview.
+- **Wide BFS Suction Range**: Reaches gases up to **8 tiles away (17×17 area)** through connected open space — **passes cleanly through Airflow Tiles, Mesh Tiles, and Pneumatic Doors**, while remaining **strictly blocked by solid tiles, closed airlocks, and liquid locks** (never pulls through walls), with live build/select range preview.
 - **Fast Micro-Packet Cleanup**: Sweeps up to 32 low-pressure trace gas cells per 200ms tick instead of waiting forever for slow gas diffusion.
 - **Configurable**: Customize suction radius (`3–16`), pump rate (`100–1000 g/s`), and wattage (`120–2000 W`) via Mod Options. Zero external dependencies.

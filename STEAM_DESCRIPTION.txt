@@ -12,7 +12,7 @@
 [list]
 [*][b]输出效率与原版一致[/b]：最大排气速率严格保持 [b]500 g/s[/b]，不会破坏原有管道物流平衡。
 [*][b]双倍耗电、真空自动待机[/b]：工作功耗 [b]480 W[/b]（原版气泵 240 W 的 2 倍），区域抽成真空后自动进入 [b]0 W[/b] 待机状态。
-[*][b]广域连通抽气（绝不穿墙）[/b]：默认抽气半径 [b]8 格（17×17 区域）[/b]，通过连通空间 BFS 扫描吸气，[b]严格受实心砖、关闭的气闸与水门阻挡[/b]，建造及选中时提供实时范围预览。
+[*][b]广域连通抽气（绝不穿墙）[/b]：默认抽气半径 [b]8 格（17×17 区域）[/b]，通过连通空间 BFS 扫描吸气，[b]可畅通穿过透气砖、网格砖与气动门[/b]，同时[b]严格受实心砖、关闭的气闸与水门阻挡[/b]，建造及选中时提供实时范围预览。
 [*][b]极速清理残余微气[/b]：单次周期可并行吸取连通范围内多达 32 格低压残气，彻底告别“最后几毫克抽半天”的折磨。
 [/list]
 
@@ -43,7 +43,7 @@
 Adds a specialized [b]Vacuum Gas Pump[/b] that keeps vanilla [b]500 g/s[/b] throughput at [b]2× power (480 W)[/b], while pulling gases across a wide connected radius so rooms reach full vacuum dramatically faster!
 
 [list]
-[*][b]Wide Reach, Wall-Safe[/b]: Default [b]8-tile BFS suction radius (17×17)[/b] with live range visualizer — strictly blocked by solid tiles, closed airlocks, and liquid locks.
+[*][b]Wide Reach, Wall-Safe[/b]: Default [b]8-tile BFS suction radius (17×17)[/b] with live range visualizer — passes cleanly through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while remaining strictly blocked by solid tiles, closed airlocks, and liquid locks.
 [*][b]Rapid Vacuum Finish[/b]: Collects trace micro-packets from up to 32 cells per tick and auto-idles at 0 W once vacuumed.
 [*][b]Customizable[/b]: Adjust radius (3–16), rate (100–1000 g/s), and wattage (120–2000 W) in Mod Options. Zero dependencies.
 [*][b]Open Source[/b]: [url=https://github.com/zheng-fc/ONI-VacuumGasPump]GitHub Repository[/url]

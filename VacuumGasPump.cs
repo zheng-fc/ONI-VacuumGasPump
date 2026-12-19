@@ -75,13 +75,13 @@ namespace VacuumGasPump
                 return true;
             }
 
-            if (Grid.Solid[cell])
+            if ((Grid.Properties[cell] & (byte)Sim.Cell.Properties.GasImpermeable) != 0)
             {
                 return true;
             }
 
             Element elem = Grid.Element[cell];
-            if (elem != null && elem.IsLiquid)
+            if (elem == null || elem.IsSolid || elem.IsLiquid)
             {
                 return true;
             }
@@ -272,7 +272,7 @@ namespace VacuumGasPump
                 }
                 inspected++;
 
-                if (!Grid.IsValidCell(cell) || Grid.Solid[cell])
+                if (IsCellBlockingGas(cell))
                 {
                     continue;
                 }
@@ -349,7 +349,7 @@ namespace VacuumGasPump
             for (int i = 0; i < reachableCells.Count; i++)
             {
                 int cell = reachableCells[i];
-                if (Grid.IsValidCell(cell) && !Grid.Solid[cell])
+                if (!IsCellBlockingGas(cell))
                 {
                     Element elem = Grid.Element[cell];
                     if (elem != null && elem.IsGas && Grid.Mass[cell] > 0f)

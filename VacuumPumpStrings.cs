@@ -17,7 +17,7 @@ namespace VacuumGasPump
                 {
                     public static LocString NAME = "<link=\"VACUUMGASPUMP\">Vacuum Gas Pump</link>";
                     public static LocString DESC = "A high-power, long-range vacuum extraction pump. Generates a strong negative-pressure vortex that pulls trace gases directly from the corners of a large connected space, eliminating the slow wait for thin gases to diffuse.";
-                    public static LocString EFFECT = "Draws <link=\"ELEMENTS_GAS\">Gas</link> from a wide connected area into a <link=\"GASCONDUIT\">Gas Pipe</link> at the same rate as a standard Gas Pump (500 g/s), while consuming twice the power (480 W).\n\nSuction range is blocked by solid tiles, closed airlocks, and liquid locks; automatically enters standby (0 W) once the area reaches full vacuum.";
+                    public static LocString EFFECT = "Draws <link=\"ELEMENTS_GAS\">Gas</link> from a wide connected area into a <link=\"GASCONDUIT\">Gas Pipe</link> at the same rate as a standard Gas Pump (500 g/s), while consuming twice the power (480 W).\n\nSuction passes cleanly through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while remaining blocked by solid tiles, closed airlocks, and liquid locks; automatically enters standby (0 W) once the area reaches full vacuum.";
                 }
             }
         }
@@ -29,7 +29,7 @@ namespace VacuumGasPump
                 public static class SUCTION_RANGE
                 {
                     public static LocString NAME = "Wide-Area Suction: {0}-tile radius (max {1:F0} g/s)";
-                    public static LocString TOOLTIP = "Directly extracts gases across a connected area within a {0}-tile radius (blocked by solid tiles, closed airlocks, and liquid locks), greatly accelerating vacuum creation.";
+                    public static LocString TOOLTIP = "Directly extracts gases across a connected area within a {0}-tile radius (passes through Airflow Tiles, Mesh Tiles, and Pneumatic Doors; blocked by solid tiles, closed airlocks, and liquid locks), greatly accelerating vacuum creation.";
                 }
             }
 
@@ -40,7 +40,7 @@ namespace VacuumGasPump
                 public static class SUCTION_RADIUS
                 {
                     public static LocString TITLE = "Suction Radius (tiles)";
-                    public static LocString TOOLTIP = "Maximum radius (in tiles) through connected space from which the Vacuum Gas Pump can draw gas (default 8 tiles, covering a 17×17 connected area; blocked by solid tiles, closed airlocks, and liquid locks).\nThe standard Gas Pump only reaches 2 tiles.";
+                    public static LocString TOOLTIP = "Maximum radius (in tiles) through connected space from which the Vacuum Gas Pump can draw gas (default 8 tiles, covering a 17×17 connected area; passes through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while blocked by solid tiles, closed airlocks, and liquid locks).\nThe standard Gas Pump only reaches 2 tiles.";
                 }
 
                 public static class PUMP_RATE

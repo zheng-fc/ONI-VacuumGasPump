@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: VacuumGasPump 1.1.2\n"
+"Project-Id-Version: VacuumGasPump 1.1.3\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Language: zh\n"
@@ -21,8 +21,8 @@ msgstr "高功耗大吸程抽真空设备。通过强负压涡流直接从大范
 
 #. VacuumGasPump.STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT
 msgctxt "VacuumGasPump.STRINGS.BUILDINGS.PREFABS.VACUUMGASPUMP.EFFECT"
-msgid "Draws <link=\"ELEMENTS_GAS\">Gas</link> from a wide connected area into a <link=\"GASCONDUIT\">Gas Pipe</link> at the same rate as a standard Gas Pump (500 g/s), while consuming twice the power (480 W).\n\nSuction range is blocked by solid tiles, closed airlocks, and liquid locks; automatically enters standby (0 W) once the area reaches full vacuum."
-msgstr "以与原版气泵一致的速率（500 克/秒）将大范围连通空间内的<link=\"ELEMENTS_GAS\">气体</link>抽入<link=\"GASCONDUIT\">气体管道</link>，耗电量为原版气泵的 2 倍（480 瓦）。\n\n吸气范围受实心墙、关闭的气闸门与水门阻挡；区域完全抽成真空后自动待机（0 瓦）。"
+msgid "Draws <link=\"ELEMENTS_GAS\">Gas</link> from a wide connected area into a <link=\"GASCONDUIT\">Gas Pipe</link> at the same rate as a standard Gas Pump (500 g/s), while consuming twice the power (480 W).\n\nSuction passes cleanly through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while remaining blocked by solid tiles, closed airlocks, and liquid locks; automatically enters standby (0 W) once the area reaches full vacuum."
+msgstr "以与原版气泵一致的速率（500 克/秒）将大范围连通空间内的<link=\"ELEMENTS_GAS\">气体</link>抽入<link=\"GASCONDUIT\">气体管道</link>，耗电量为原版气泵的 2 倍（480 瓦）。\n\n吸气可畅通穿过透气砖、网格砖与气动门，同时严格受实心墙、关闭的气闸门与水门阻挡；区域完全抽成真空后自动待机（0 瓦）。"
 
 #. VacuumGasPump.STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.NAME
 msgctxt "VacuumGasPump.STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.NAME"
@@ -31,8 +31,8 @@ msgstr "大范围抽气: 半径 {0} 格（最大 {1:F0} 克/秒）"
 
 #. VacuumGasPump.STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.TOOLTIP
 msgctxt "VacuumGasPump.STRINGS.VACUUMGASPUMP.DESCRIPTORS.SUCTION_RANGE.TOOLTIP"
-msgid "Directly extracts gases across a connected area within a {0}-tile radius (blocked by solid tiles, closed airlocks, and liquid locks), greatly accelerating vacuum creation."
-msgstr "可在半径 {0} 格的连通空间内直接跨格抽离气体（受实心墙、关闭气闸与水门阻挡），大幅提升抽真空效率。"
+msgid "Directly extracts gases across a connected area within a {0}-tile radius (passes through Airflow Tiles, Mesh Tiles, and Pneumatic Doors; blocked by solid tiles, closed airlocks, and liquid locks), greatly accelerating vacuum creation."
+msgstr "可在半径 {0} 格的连通空间内直接跨格抽离气体（可穿过透气砖、网格砖与气动门；受实心墙、关闭气闸与水门阻挡），大幅提升抽真空效率。"
 
 #. VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE
 msgctxt "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.CATEGORY_PERFORMANCE"
@@ -46,8 +46,8 @@ msgstr "真空泵抽气半径 (格)"
 
 #. VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP
 msgctxt "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.SUCTION_RADIUS.TOOLTIP"
-msgid "Maximum radius (in tiles) through connected space from which the Vacuum Gas Pump can draw gas (default 8 tiles, covering a 17×17 connected area; blocked by solid tiles, closed airlocks, and liquid locks).\nThe standard Gas Pump only reaches 2 tiles."
-msgstr "真空泵从自身出发通过连通空间吸取气体的最大半径（格数，默认 8 格，覆盖 17×17 连通区域，受实心墙、关闭气闸与水门阻挡）。\n原版气泵仅 2 格。"
+msgid "Maximum radius (in tiles) through connected space from which the Vacuum Gas Pump can draw gas (default 8 tiles, covering a 17×17 connected area; passes through Airflow Tiles, Mesh Tiles, and Pneumatic Doors, while blocked by solid tiles, closed airlocks, and liquid locks).\nThe standard Gas Pump only reaches 2 tiles."
+msgstr "真空泵从自身出发通过连通空间吸取气体的最大半径（格数，默认 8 格，覆盖 17×17 连通区域；可穿过透气砖、网格砖与气动门，受实心墙、关闭气闸与水门阻挡）。\n原版气泵仅 2 格。"
 
 #. VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE
 msgctxt "VacuumGasPump.STRINGS.VACUUMGASPUMP.OPTIONS.PUMP_RATE.TITLE"
