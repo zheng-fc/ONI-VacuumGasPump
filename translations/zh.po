@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: VacuumGasPump 1.1.0\n"
+"Project-Id-Version: VacuumGasPump 1.1.1\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Language: zh\n"
