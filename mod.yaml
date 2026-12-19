@@ -1,0 +1,3 @@
+title: "Vacuum Gas Pump (真空泵)"
+description: "【Powered by AI / AI 开发制作】新增「真空泵」建筑：输出速率与原版一致（500 g/s），耗电量为2倍（480 W），大范围连通空间广域抽气（受墙/气闸/水门阻挡），大幅提速抽真空。源码: https://github.com/zheng-fc/ONI-VacuumGasPump"
+staticID: "VacuumGasPump"
